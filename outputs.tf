@@ -10,13 +10,29 @@ output "network_interface_lookup_applied_dns_servers" {
   description = "Map of applied_dns_servers values across all network_interface_lookup, keyed the same as var.network_interface_lookup except keys with no applied_dns_servers are omitted"
   value       = { for k, v in data.azurerm_network_interface.network_interface_lookup : k => v.applied_dns_servers if v.applied_dns_servers != null && length(v.applied_dns_servers) > 0 }
 }
+output "network_interface_lookup_auxiliary_mode" {
+  description = "Map of auxiliary_mode values across all network_interface_lookup, keyed the same as var.network_interface_lookup except keys with no auxiliary_mode are omitted"
+  value       = { for k, v in data.azurerm_network_interface.network_interface_lookup : k => v.auxiliary_mode if v.auxiliary_mode != null && length(v.auxiliary_mode) > 0 }
+}
+output "network_interface_lookup_auxiliary_sku" {
+  description = "Map of auxiliary_sku values across all network_interface_lookup, keyed the same as var.network_interface_lookup except keys with no auxiliary_sku are omitted"
+  value       = { for k, v in data.azurerm_network_interface.network_interface_lookup : k => v.auxiliary_sku if v.auxiliary_sku != null && length(v.auxiliary_sku) > 0 }
+}
 output "network_interface_lookup_dns_servers" {
   description = "Map of dns_servers values across all network_interface_lookup, keyed the same as var.network_interface_lookup except keys with no dns_servers are omitted"
   value       = { for k, v in data.azurerm_network_interface.network_interface_lookup : k => v.dns_servers if v.dns_servers != null && length(v.dns_servers) > 0 }
 }
+output "network_interface_lookup_edge_zone" {
+  description = "Map of edge_zone values across all network_interface_lookup, keyed the same as var.network_interface_lookup except keys with no edge_zone are omitted"
+  value       = { for k, v in data.azurerm_network_interface.network_interface_lookup : k => v.edge_zone if v.edge_zone != null && length(v.edge_zone) > 0 }
+}
 output "network_interface_lookup_internal_dns_name_label" {
   description = "Map of internal_dns_name_label values across all network_interface_lookup, keyed the same as var.network_interface_lookup except keys with no internal_dns_name_label are omitted"
   value       = { for k, v in data.azurerm_network_interface.network_interface_lookup : k => v.internal_dns_name_label if v.internal_dns_name_label != null && length(v.internal_dns_name_label) > 0 }
+}
+output "network_interface_lookup_internal_domain_name_suffix" {
+  description = "Map of internal_domain_name_suffix values across all network_interface_lookup, keyed the same as var.network_interface_lookup except keys with no internal_domain_name_suffix are omitted"
+  value       = { for k, v in data.azurerm_network_interface.network_interface_lookup : k => v.internal_domain_name_suffix if v.internal_domain_name_suffix != null && length(v.internal_domain_name_suffix) > 0 }
 }
 output "network_interface_lookup_ip_configuration" {
   description = "Map of ip_configuration values across all network_interface_lookup, keyed the same as var.network_interface_lookup except keys with no ip_configuration are omitted"
